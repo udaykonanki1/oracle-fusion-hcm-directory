@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle Fusion Cloud HCM — Tables &amp; Columns Directory (OEDMH)</title>
+  <meta name="description" content="Interactive directory for Oracle Fusion Cloud HCM Tables and Views. Search which column is in which table, filter by module, suffix (_F, _M, _B, _TL, _VL), data type, PK/FK keys, and sync directly from docs.oracle.com." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <!-- Top Navigation & Global Search Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">Oracle Fusion HCM Schema Directory</h1>
+            <span class="release-badge" title="Sourced from Official Oracle Cloud HCM Tables &amp; Views (OEDMH)">OEDMH &bull; 26B / Latest</span>
+          </div>
+          <p class="brand-subtitle">Reverse Column Lookup (“Which Table Has This Column?”) &amp; Official Oracle HCM Table Explorer</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav class="view-mode-nav" aria-label="Directory View Modes">
+        <button type="button" class="mode-tab active" data-mode="columns" id="tab-mode-columns">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>
+          <span>Column Finder</span>
+          <span class="tab-count" id="nav-col-count">15.6k</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="tables" id="tab-mode-tables">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>Tables &amp; Views Directory</span>
+          <span class="tab-count" id="nav-tbl-count">5,716</span>
+        </button>
+        <button type="button" class="mode-tab" data-mode="matrix" id="tab-mode-matrix">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+          <span>Join &amp; Cross-Table Matrix</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-open-sync" title="Fetch more tables live from docs.oracle.com or import/export">
+          <span class="status-dot" id="server-status-dot" title="Checking local live-sync server..."></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Oracle Docs Sync / Import</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Dark or Light Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Search Bar & Quick Pillar Chips -->
+    <div class="header-search-bar">
+      <div class="search-box-group">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="global-search-input"
+            class="search-input"
+            placeholder="Search column name (e.g. PERSON_ID, ASSIGNMENT_ID, %ELEMENT%, LEGISLATION_CODE) or table (PER_ALL_PEOPLE_F)..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="search-Shortcut" title="Press / to focus">/</kbd>
+        </div>
+
+        <div class="search-target-select-wrap">
+          <label for="search-scope-select" class="sr-only">Search Scope</label>
+          <select id="search-scope-select" class="select-control" title="Choose what to match against your search query">
+            <option value="all">Match: Column Name, Table &amp; Comments</option>
+            <option value="col_name">Match: Column Name Only</option>
+            <option value="table_name">Match: Table / View Name Only</option>
+            <option value="comments">Match: Column / Table Description</option>
+          </select>
+        </div>
+
+        <label class="checkbox-pill" title="Require exact column or table name match">
+          <input type="checkbox" id="chk-exact-match" />
+          <span>Exact Match</span>
+        </label>
+      </div>
+
+      <!-- Quick Column Lookup Chips -->
+      <div class="quick-chips-row">
+        <span class="quick-chips-label">Common HCM Keys:</span>
+        <button type="button" class="quick-chip" data-col="PERSON_ID">PERSON_ID</button>
+        <button type="button" class="quick-chip" data-col="ASSIGNMENT_ID">ASSIGNMENT_ID</button>
+        <button type="button" class="quick-chip" data-col="PERIOD_OF_SERVICE_ID">PERIOD_OF_SERVICE_ID</button>
+        <button type="button" class="quick-chip" data-col="PAYROLL_RELATIONSHIP_ID">PAYROLL_RELATIONSHIP_ID</button>
+        <button type="button" class="quick-chip" data-col="ELEMENT_TYPE_ID">ELEMENT_TYPE_ID</button>
+        <button type="button" class="quick-chip" data-col="ABSENCE_TYPE_ID">ABSENCE_TYPE_ID</button>
+        <button type="button" class="quick-chip" data-col="LEGAL_ENTITY_ID">LEGAL_ENTITY_ID</button>
+        <button type="button" class="quick-chip" data-col="ORGANIZATION_ID">ORGANIZATION_ID</button>
+        <button type="button" class="quick-chip" data-col="JOB_ID">JOB_ID</button>
+        <button type="button" class="quick-chip" data-col="GRADE_ID">GRADE_ID</button>
+        <button type="button" class="quick-chip" data-col="PERSON_NUMBER">PERSON_NUMBER</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="app-workspace">
+    <!-- Left Filter Sidebar -->
+    <aside class="filters-sidebar" aria-label="Schema &amp; Column Filters">
+      <div class="sidebar-header">
+        <h2 class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>Directory Filters</span>
+        </h2>
+        <button type="button" class="btn-link" id="btn-reset-filters">Reset All</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- 1. HCM Pillar Quick Filter -->
+        <section class="filter-section">
+          <label class="filter-label">HCM Functional Pillar</label>
+          <div class="pillar-pills" id="pillar-pills-container">
+            <button type="button" class="pillar-pill active" data-pillar="ALL">All HCM</button>
+            <button type="button" class="pillar-pill" data-pillar="CORE_HR">Core HR (PER/HR)</button>
+            <button type="button" class="pillar-pill" data-pillar="PAYROLL">Payroll (PAY)</button>
+            <button type="button" class="pillar-pill" data-pillar="ABSENCE">Absence (ANC)</button>
+            <button type="button" class="pillar-pill" data-pillar="BENEFITS">Benefits (BEN)</button>
+            <button type="button" class="pillar-pill" data-pillar="COMPENSATION">Compensation (CMP)</button>
+            <button type="button" class="pillar-pill" data-pillar="TIME_LABOR">Time &amp; Labor (HWM/HXT)</button>
+            <button type="button" class="pillar-pill" data-pillar="TALENT">Talent / Goals / Profiles</button>
+            <button type="button" class="pillar-pill" data-pillar="RECRUITING">Recruiting (IRC)</button>
+            <button type="button" class="pillar-pill" data-pillar="FF_EXTRACTS">Fast Formula &amp; Extracts</button>
+          </div>
+        </section>
+
+        <!-- 2. Exact Oracle HCM Documentation Chapter / Module -->
+        <section class="filter-section">
+          <label for="filter-module-select" class="filter-label">Oracle Docs Chapter (34 Modules)</label>
+          <select id="filter-module-select" class="select-control full-width">
+            <option value="ALL">All 34 HCM Modules</option>
+          </select>
+        </section>
+
+        <!-- 3. Object Owner / Schema Prefix -->
+        <section class="filter-section">
+          <label for="filter-owner-select" class="filter-label">Object Owner / Prefix</label>
+          <select id="filter-owner-select" class="select-control full-width">
+            <option value="ALL">All Object Owners (PER, PAY, ANC...)</option>
+          </select>
+        </section>
+
+        <!-- 4. Object Type & Naming Convention Suffix (_F, _M, _B, _TL, _VL) -->
+        <section class="filter-section">
+          <div class="filter-label-row">
+            <label class="filter-label">Object Type &amp; Table Suffix</label>
+          </div>
+          <div class="segmented-control" id="filter-objtype-group" role="group" aria-label="Object Type">
+            <button type="button" class="seg-btn active" data-objtype="ALL">All</button>
+            <button type="button" class="seg-btn" data-objtype="TABLE">Tables</button>
+            <button type="button" class="seg-btn" data-objtype="VIEW">Views</button>
+          </div>
+
+          <div class="suffix-grid" id="filter-suffix-grid">
+            <button type="button" class="suffix-chip" data-suffix="_F" title="Date-Effective Table (EFFECTIVE_START_DATE / EFFECTIVE_END_DATE)">
+              <code>_F</code> <span>Date-Eff</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_M" title="Multiple Changes Per Day Date-Effective Table (e.g. PER_ALL_ASSIGNMENTS_M)">
+              <code>_M</code> <span>Multi-Chg</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_B" title="Base Table storing untranslated attributes">
+              <code>_B</code> <span>Base</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_TL" title="Translation Table storing language-specific text (LANGUAGE = USERENV('LANG'))">
+              <code>_TL</code> <span>Trans</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_VL" title="Translation View joining _B and _TL for current session language">
+              <code>_VL</code> <span>View-TL</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_DN" title="Denormalized Table (e.g. PAY_PAY_RELATIONSHIPS_DN)">
+              <code>_DN</code> <span>Denorm</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="_V" title="Standard View">
+              <code>_V</code> <span>View</span>
+            </button>
+            <button type="button" class="suffix-chip" data-suffix="BASE" title="Standard non-date-tracked table without suffix (e.g. PER_PERSONS, CMP_SALARY)">
+              <code>BASE</code> <span>No Suffix</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5. Column-Level Filters (Data Type, Nullable, Key Indicators) -->
+        <section class="filter-section">
+          <label class="filter-label">Column Data Type</label>
+          <div class="datatype-pills" id="filter-datatype-group">
+            <button type="button" class="dt-pill active" data-dt="ALL">All</button>
+            <button type="button" class="dt-pill" data-dt="NUMBER">NUMBER</button>
+            <button type="button" class="dt-pill" data-dt="VARCHAR2">VARCHAR2</button>
+            <button type="button" class="dt-pill" data-dt="DATE">DATE</button>
+            <button type="button" class="dt-pill" data-dt="TIMESTAMP">TIMESTAMP</button>
+            <button type="button" class="dt-pill" data-dt="CLOB">CLOB/LOB</button>
+          </div>
+        </section>
+
+        <section class="filter-section">
+          <label class="filter-label">Key &amp; Constraint Indicators</label>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-pk-only" />
+              <span class="badge badge-pk">PK</span>
+              <span>Primary Key Columns Only</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-fk-only" />
+              <span class="badge badge-fk">FK</span>
+              <span>Foreign Key Columns Only</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-indexed-only" />
+              <span class="badge badge-idx">IDX</span>
+              <span>Indexed Columns Only</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-notnull-only" />
+              <span class="badge badge-nn">NOT NULL</span>
+              <span>Required (Not-Null) Only</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-dff-only" />
+              <span class="badge badge-dff">DFF</span>
+              <span>Flexfield Mapped Only</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 6. Noise Reduction & Catalog Scope -->
+        <section class="filter-section">
+          <label class="filter-label">Noise Reduction &amp; Scope</label>
+          <div class="toggle-list">
+            <label class="toggle-row" title="Hides ATTRIBUTE1..30, ATTRIBUTE_NUMBER*, ATTRIBUTE_DATE* flexfield segments">
+              <input type="checkbox" id="chk-hide-dff" checked />
+              <span>Hide Blank DFF Segments (<code>ATTRIBUTE*</code>)</span>
+            </label>
+            <label class="toggle-row" title="Hides CREATED_BY, CREATION_DATE, LAST_UPDATED_BY, LAST_UPDATE_DATE, LAST_UPDATE_LOGIN, OBJECT_VERSION_NUMBER">
+              <input type="checkbox" id="chk-hide-who" />
+              <span>Hide Standard WHO Audit Columns</span>
+            </label>
+            <label class="toggle-row" title="Hides Oracle shadow audit tables ending with trailing underscore (e.g. PER_ALL_PEOPLE_F_)">
+              <input type="checkbox" id="chk-hide-audit-tables" checked />
+              <span>Hide Shadow Audit Tables (<code>*_</code>)</span>
+            </label>
+            <label class="toggle-row" title="In Tables Directory mode, show only tables with pre-loaded column schemas vs all 5,716 catalog objects">
+              <input type="checkbox" id="chk-only-loaded-tables" />
+              <span>Only Tables with Loaded Columns</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Footer Stats -->
+      <div class="sidebar-footer" id="sidebar-stats">
+        <div><strong>205</strong> Schemas Loaded &bull; <strong>15,653</strong> Columns</div>
+        <div><strong>5,716</strong> Total Oracle HCM Objects Indexed</div>
+      </div>
+    </aside>
+
+    <!-- Center Main Content Area -->
+    <main class="main-panel" id="main-panel">
+      <!-- Active Filter Bar & Result Summary -->
+      <div class="results-toolbar">
+        <div class="results-summary" id="results-summary-text">
+          Showingcolumns across Oracle Fusion HCM tables
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-export-csv" title="Export current filtered results to CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: Reverse Column Finder ("Which Table is This Column In?") -->
+      <section id="view-columns" class="view-section active" aria-label="Reverse Column Finder Results">
+        <div class="table-container" id="column-results-scroll">
+          <table class="data-grid" id="columns-grid">
+            <thead>
+              <tr>
+                <th style="width: 22%">Column Name</th>
+                <th style="width: 24%">Table / View Name</th>
+                <th style="width: 12%">Type &amp; Size</th>
+                <th style="width: 12%">Keys / Null</th>
+                <th style="width: 14%">HCM Module</th>
+                <th style="width: 16%">Oracle Description &amp; FK Target</th>
+              </tr>
+            </thead>
+            <tbody id="columns-grid-body"></tbody>
+          </table>
+          <div id="columns-load-more-wrap" class="load-more-bar" hidden>
+            <button type="button" class="btn btn-secondary" id="btn-load-more-cols">Show More Matching Columns</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Tables & Views Directory (All 5,716 Objects) -->
+      <section id="view-tables" class="view-section" hidden aria-label="Tables and Views Directory">
+        <div class="tables-grid-container" id="tables-grid-body"></div>
+        <div id="tables-load-more-wrap" class="load-more-bar" hidden>
+          <button type="button" class="btn btn-secondary" id="btn-load-more-tables">Show More Tables</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Cross-Table Column Matrix & SQL Join Builder -->
+      <section id="view-matrix" class="view-section" hidden aria-label="Cross-Table Column Matrix and SQL Join Generator">
+        <div class="matrix-layout">
+          <div class="matrix-controls-card">
+            <div class="matrix-header">
+              <div>
+                <h3>Cross-Table Column Coverage Matrix &amp; SQL Join Generator</h3>
+                <p>Compare which Oracle HCM tables contain specific key columns and generate Date-Effective &amp; Translation-safe SQL joins.</p>
+              </div>
+              <div class="matrix-presets">
+                <span>Preset Scenarios:</span>
+                <button type="button" class="btn btn-secondary btn-xs matrix-preset-btn" data-preset="core_worker">Core HR Worker + Assignment + Name + Email</button>
+                <button type="button" class="btn btn-secondary btn-xs matrix-preset-btn" data-preset="org_job_grade">Assignment + Dept + Job + Grade + Location</button>
+                <button type="button" class="btn btn-secondary btn-xs matrix-preset-btn" data-preset="payroll_run">Payroll Relationship + Element Entry + Run Results</button>
+                <button type="button" class="btn btn-secondary btn-xs matrix-preset-btn" data-preset="absence">Worker Absence Entries + Absence Type + Plan</button>
+              </div>
+            </div>
+
+            <div class="matrix-inputs-grid">
+              <div>
+                <label for="matrix-tables-input" class="filter-label">Tables to Compare / Join (comma-separated)</label>
+                <input type="text" id="matrix-tables-input" class="text-control" value="PER_ALL_PEOPLE_F, PER_PERSON_NAMES_F, PER_ALL_ASSIGNMENTS_M, PER_PERIODS_OF_SERVICE, PER_EMAIL_ADDRESSES" />
+              </div>
+              <div>
+                <label for="matrix-cols-input" class="filter-label">Columns to Check Across Tables (comma-separated)</label>
+                <input type="text" id="matrix-cols-input" class="text-control" value="PERSON_ID, ASSIGNMENT_ID, PERIOD_OF_SERVICE_ID, EFFECTIVE_START_DATE, EFFECTIVE_END_DATE, BUSINESS_GROUP_ID, LEGISLATION_CODE, PRIMARY_FLAG" />
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-results-split">
+            <div class="matrix-table-card">
+              <h4>Column Presence Matrix</h4>
+              <div class="table-scroll-x" id="matrix-comparison-container"></div>
+            </div>
+            <div class="matrix-sql-card">
+              <div class="sql-card-header">
+                <h4>Auto-Generated Oracle Fusion SQL Join</h4>
+                <button type="button" class="btn btn-primary btn-xs" id="btn-copy-matrix-sql">Copy SQL</button>
+              </div>
+              <pre class="sql-code-block" id="matrix-sql-output"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Slide-In / Split Inspector Drawer for Selected Table -->
+    <aside class="inspector-panel" id="inspector-panel" aria-label="Selected Table Schema Inspector">
+      <div class="inspector-empty" id="inspector-empty-state" hidden>
+        <div class="empty-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <h3>Select Any Table or Column</h3>
+        <p>Click any row in the <strong>Column Finder</strong> or any card in the <strong>Tables Directory</strong> to inspect all columns, data types, Primary/Foreign keys, indexes, and ready-to-run Oracle SQL.</p>
+        <div class="Quick-open-list">
+          <span class="filter-label">Quick Inspect Core HCM Tables:</span>
+          <div class="quick-open-buttons">
+            <button type="button" class="quick-table-btn" data-table="PER_ALL_PEOPLE_F">PER_ALL_PEOPLE_F</button>
+            <button type="button" class="quick-table-btn" data-table="PER_ALL_ASSIGNMENTS_M">PER_ALL_ASSIGNMENTS_M</button>
+            <button type="button" class="quick-table-btn" data-table="PER_PERSON_NAMES_F">PER_PERSON_NAMES_F</button>
+            <button type="button" class="quick-table-btn" data-table="PER_PERIODS_OF_SERVICE">PER_PERIODS_OF_SERVICE</button>
+            <button type="button" class="quick-table-btn" data-table="PAY_RUN_RESULTS">PAY_RUN_RESULTS</button>
+            <button type="button" class="quick-table-btn" data-table="PAY_ELEMENT_ENTRIES_F">PAY_ELEMENT_ENTRIES_F</button>
+            <button type="button" class="quick-table-btn" data-table="ANC_PER_ABS_ENTRIES">ANC_PER_ABS_ENTRIES</button>
+            <button type="button" class="quick-table-btn" data-table="CMP_SALARY">CMP_SALARY</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-content" id="inspector-content">
+        <!-- Inspector Header -->
+        <div class="inspector-header">
+          <div class="inspector-title-row">
+            <div class="inspector-name-wrap">
+              <h2 class="inspector-table-name" id="insp-table-name">PER_ALL_PEOPLE_F</h2>
+              <button type="button" class="btn-icon-sm" id="btn-copy-table-name" title="Copy Table Name">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </button>
+            </div>
+            <div class="inspector-header-btns">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs" id="insp-oracle-doc-link" title="Open official page on docs.oracle.com">
+                <span>Oracle Docs</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+              </a>
+              <button type="button" class="btn-icon-sm" id="btn-close-inspector" title="Close Inspector">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="inspector-badges" id="insp-badges"></div>
+          <p class="inspector-desc" id="insp-desc"></p>
+        </div>
+
+        <!-- Inspector Sub-Navigation Tabs -->
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="insp-tab active" data-insptab="cols" id="insp-tab-btn-cols">
+            Columns <span class="badge-count" id="insp-col-count">0</span>
+          </button>
+          <button type="button" class="insp-tab" data-insptab="keys" id="insp-tab-btn-keys">
+            PK / Foreign Keys <span class="badge-count" id="insp-key-count">0</span>
+          </button>
+          <button type="button" class="insp-tab" data-insptab="indexes" id="insp-tab-btn-indexes">
+            Indexes <span class="badge-count" id="insp-idx-count">0</span>
+          </button>
+          <button type="button" class="insp-tab" data-insptab="sql" id="insp-tab-btn-sql">
+            SQL &amp; Query
+          </button>
+        </div>
+
+        <!-- On-Demand Live Fetch Banner (shown when inspecting a catalog table whose columns aren't cached yet) -->
+        <div class="live-fetch-banner" id="insp-fetch-banner" hidden>
+          <div class="live-fetch-info">
+            <strong>Catalog Metadata Only</strong>
+            <p>This object is part of the 5,716 Oracle HCM catalog, but its detailed column list has not been downloaded to your local cache yet.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-fetch-single-table">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Fetch Columns Live from Oracle Docs</span>
+          </button>
+        </div>
+
+        <!-- Inspector Tab 1: Columns -->
+        <div class="inspector-tab-pane active" id="insp-pane-cols">
+          <div class="insp-col-filter-bar">
+            <input
+              type="search"
+              id="insp-col-search"
+              class="text-control input-sm"
+              placeholder="Filter columns in this table (name, type, comment)..."
+              autocomplete="off"
+            />
+            <select id="insp-col-type-filter" class="select-control select-sm" aria-label="Filter column data type in table">
+              <option value="ALL">All Types</option>
+              <option value="PK">PK Only</option>
+              <option value="FK">FK Only</option>
+              <option value="NOT_NULL">Not-Null Only</option>
+              <option value="NUMBER">NUMBER</option>
+              <option value="VARCHAR2">VARCHAR2</option>
+              <option value="DATE">DATE / TIMESTAMP</option>
+            </select>
+          </div>
+          <div class="inspector-scroll" id="insp-cols-list"></div>
+        </div>
+
+        <!-- Inspector Tab 2: Primary & Foreign Keys -->
+        <div class="inspector-tab-pane" id="insp-pane-keys" hidden>
+          <div class="inspector-scroll" id="insp-keys-list"></div>
+        </div>
+
+        <!-- Inspector Tab 3: Indexes -->
+        <div class="inspector-tab-pane" id="insp-pane-indexes" hidden>
+          <div class="inspector-scroll" id="insp-indexes-list"></div>
+        </div>
+
+        <!-- Inspector Tab 4: SQL & View Query -->
+        <div class="inspector-tab-pane" id="insp-pane-sql" hidden>
+          <div class="inspector-scroll" id="insp-sql-pane"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Native HTML Dialog Modal for Oracle Docs Live Sync / Batch Scraper / JSON Import -->
+  <dialog class="sync-dialog" id="sync-dialog" aria-labelledby="sync-dialog-title">
+    <div class="dialog-header">
+      <h2 id="sync-dialog-title">Oracle Help Center (OEDMH) Live Sync &amp; Importer</h2>
+      <button type="button" class="btn-icon-sm" id="btn-close-sync-dialog" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="sync-status-card" id="sync-modal-status-card">
+        <div>
+          <strong id="sync-server-headline">Checking Local Live-Sync Server...</strong>
+          <p id="sync-server-subtext">When running via <code>python server.py</code>, you can scrape and cache any of the 5,716 Oracle HCM tables directly from this browser UI.</p>
+        </div>
+      </div>
+
+      <div class="dialog-grid">
+        <!-- Live Batch Module Scraper -->
+        <div class="dialog-box">
+          <h3>1. Live Batch Scrape from <code>docs.oracle.com</code></h3>
+          <p>Select an Oracle Fusion HCM module to fetch and index additional table schemas into your local directory:</p>
+          <div class="form-row">
+            <label for="batch-sync-module" class="filter-label">Oracle HCM Module</label>
+            <select id="batch-sync-module" class="select-control full-width"></select>
+          </div>
+          <div class="form-row">
+            <label for="batch-sync-limit" class="filter-label">Max Tables to Fetch in Batch</label>
+            <select id="batch-sync-limit" class="select-control full-width">
+              <option value="20">20 Tables (~2 seconds)</option>
+              <option value="50" selected>50 Tables (~4 seconds)</option>
+              <option value="100">100 Tables (~8 seconds)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary full-width" id="btn-run-batch-sync">
+            Fetch &amp; Index Module Schemas Now
+          </button>
+          <div id="batch-sync-feedback" class="sync-feedback" hidden></div>
+        </div>
+
+        <!-- CLI Scraper & Custom JSON Import -->
+        <div class="dialog-box">
+          <h3>2. CLI Bulk Scraper &amp; JSON Import</h3>
+          <p>You can also run the multi-threaded Python scraper from your terminal at any time:</p>
+          <pre class="cli-snippet"><code># Scrape core HCM tables across all pillars
+python scraper.py --preset core --workers 24
+
+# Scrape an entire HCM module
+python scraper.py --module "Global Payroll" --limit 200
+
+# Scrape specific tables by name
+python scraper.py --tables PER_ALL_PEOPLE_F PAY_RUN_RESULTS</code></pre>
+
+          <hr class="dialog-divider" />
+          <label for="file-import-json" class="filter-label">Import Custom Tables JSON File</label>
+          <input type="file" id="file-import-json" accept=".json" class="file-input" />
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Pre-loaded Official Oracle Fusion HCM Data Bundles -->
+  <script src="data/oracle_hcm_catalog.js"></script>
+  <script src="data/oracle_hcm_tables_gz_1.js"></script>
+  <script src="data/oracle_hcm_tables_gz_2.js"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

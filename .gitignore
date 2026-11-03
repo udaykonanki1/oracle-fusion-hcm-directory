@@ -1,0 +1,11 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+
+# Local raw scraper caches & uncompressed data files (GitHub Pages uses the compact <2MB gzipped .js bundles)
+data/toc_cache.html
+data/oracle_hcm_catalog.json
+data/oracle_hcm_tables.json
+data/oracle_hcm_tables.js
+data/oracle_hcm_tables_1.js
+data/oracle_hcm_tables_2.js
